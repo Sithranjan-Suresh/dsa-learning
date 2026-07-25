@@ -1,0 +1,24 @@
+def isAnagram(s,t):
+
+    if(len(s) != len(t)):
+        return False
+    s_freq, t_freq = {},{}
+    for i in range(len(s)):
+        s_freq[s[i]] = 1 + s_freq.get(s[i],0)
+        t_freq[t[i]] = 1 + t_freq.get(t[i],0)
+    print(s_freq)
+
+    for key in s_freq:
+        if s_freq[key] != t_freq[key]:
+            return False
+    return True
+        
+
+
+
+
+
+s = "racecar"
+t = "carrace"
+
+print(isAnagram(s,t))
